@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: score-redelivery-api:local
+    container_name: score-redelivery-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/scores.db
+    volumes:
+      - scores-data:/data
+    restart: unless-stopped
+
+volumes:
+  scores-data:
